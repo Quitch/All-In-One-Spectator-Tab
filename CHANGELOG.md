@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Fixed the ALL and ALL2 tabs showing no figures since PA build 124743
+- Updated for changes to PA build 124743
 
 ## v1.2.2 - 2024-01-21
 
