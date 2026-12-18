@@ -55,6 +55,10 @@ export default defineConfig([
           ...esX.configs["flat/no-new-in-es2026-intl-api"].rules,
         }).map((rule) => [rule, "off"])
       ),
+      // Scene scripts run in sloppy mode, where a function declared in a block
+      // also replaces the enclosing function's variable of that name. ESLint
+      // parses them as strict, so it cannot see that.
+      "es-x/no-block-scoped-functions": "error",
     },
   },
   {
