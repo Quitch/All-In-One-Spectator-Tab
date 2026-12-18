@@ -40,12 +40,21 @@ export default defineConfig([
   },
   {
     // Shipped game code runs in PA's CEF (Chromium 150), which has all of ES2026.
-    // es-x has no restrict-to-es2026, so this bans what came after it instead.
+    // es-x has no restrict-to-es2026. restrict-to-es2025 gains each edition es-x
+    // adds after it, and esnext holds the rest, so ES2026 is switched back on.
     files: ["ui/**/*.js"],
     plugins: { "es-x": esX },
     rules: {
+      ...esX.configs["flat/restrict-to-es2025"].rules,
+      ...esX.configs["flat/restrict-to-es2025-intl-api"].rules,
       ...esX.configs["flat/no-new-in-esnext"].rules,
       ...esX.configs["flat/no-new-in-esnext-intl-api"].rules,
+      ...Object.fromEntries(
+        Object.keys({
+          ...esX.configs["flat/no-new-in-es2026"].rules,
+          ...esX.configs["flat/no-new-in-es2026-intl-api"].rules,
+        }).map((rule) => [rule, "off"])
+      ),
     },
   },
   {
