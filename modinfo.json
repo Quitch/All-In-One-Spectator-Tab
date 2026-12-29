@@ -18,5 +18,6 @@
       "coui://ui/mods/com.quitch.qallinonetab/all_tabs.js"
     ]
   },
-  "github": "https://github.com/Quitch/All-In-One-Spectator-Tab"
+  "github": "https://github.com/Quitch/All-In-One-Spectator-Tab",
+  "dependencies": ["com.pa.quitch.mod-changelogs"]
 }

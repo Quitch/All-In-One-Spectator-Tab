@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v1.2.3 - 2026-12-18
 
 - Updated for changes to PA build 124743
